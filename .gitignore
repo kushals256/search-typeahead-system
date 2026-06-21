@@ -1,0 +1,47 @@
+# Dependency directories
+node_modules/
+
+# Data and databases
+data/
+*.db
+
+# Raw downloaded dataset (large compressed Wikimedia dump)
+*.gz
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Environment variables
+.env
+.env.test
+
+# Build and submission files
+*.zip
+*.tar.gz
+*.tgz
+build/
+dist/
+
+# Docker
+docker-data/
+*.rdb
+*.aof
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

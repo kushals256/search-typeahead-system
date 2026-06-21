@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Distributed search typeahead system demonstration">
+  <title>Pulse Search — Typeahead System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse-dot"></span> Distributed typeahead demo</div>
+      <h1>Find anything at the<br><span>speed of thought.</span></h1>
+      <p>Indexed datastore suggestions, consistent-hash caching, recency-aware ranking, and asynchronous writes.</p>
+    </header>
+
+    <section class="search-region" aria-label="Search">
+      <div class="mode-switch" role="group" aria-label="Suggestion ranking">
+        <button class="mode active" data-mode="count">Popular</button>
+        <button class="mode" data-mode="trend">Trending</button>
+      </div>
+      <form id="search-form" autocomplete="off">
+        <div class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+          <input
+            id="search-input"
+            name="query"
+            type="search"
+            placeholder="Start typing — try “iphone” or “system design”"
+            maxlength="200"
+            aria-label="Search query"
+            aria-autocomplete="list"
+            aria-controls="suggestions"
+            aria-expanded="false"
+            autofocus
+          >
+          <div id="input-loader" class="spinner hidden" aria-hidden="true"></div>
+          <button class="search-button" type="submit">Search</button>
+        </div>
+        <div id="suggestions" class="suggestions hidden" role="listbox"></div>
+      </form>
+      <div id="search-status" class="search-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel trending-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">Live signal</span>
+            <h2>Trending now</h2>
+          </div>
+          <button id="refresh-trending" class="icon-button" aria-label="Refresh trending searches">↻</button>
+        </div>
+        <div id="trending-list" class="trending-list">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </article>
+
+      <article class="panel metrics-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">Observability</span>
+            <h2>System pulse</h2>
+          </div>
+          <span id="cache-backend-badge" class="live-badge">Live</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>p95 latency</span><strong id="metric-p95">—</strong><small>milliseconds</small></div>
+          <div class="metric"><span>Cache hit rate</span><strong id="metric-hit-rate">—</strong><small id="metric-cache-nodes">across cache nodes</small></div>
+          <div class="metric"><span>Writes reduced</span><strong id="metric-reduction">—</strong><small>aggregation ratio</small></div>
+          <div class="metric"><span>Dataset rows</span><strong id="metric-dataset">—</strong><small>Wikimedia queries</small></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel cache-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="panel-kicker">Consistent hash ring</span>
+          <h2>Cache routing</h2>
+        </div>
+        <span id="route-key" class="route-key">Type a prefix to inspect its route</span>
+      </div>
+      <div id="cache-nodes" class="cache-nodes">
+        <div class="cache-node"><span>N0</span><strong>Cache node 0</strong><small>waiting</small></div>
+        <div class="cache-node"><span>N1</span><strong>Cache node 1</strong><small>waiting</small></div>
+        <div class="cache-node"><span>N2</span><strong>Cache node 2</strong><small>waiting</small></div>
+        <div class="cache-node"><span>N3</span><strong>Cache node 3</strong><small>waiting</small></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="alert"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

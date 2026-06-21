@@ -1,0 +1,7 @@
+node_modules
+.git
+.DS_Store
+data
+docs
+test
+search-typeahead-system-submission.zip
