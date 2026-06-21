@@ -1,4 +1,4 @@
-# Pulse Search — Search Typeahead System
+# Search Typeahead System
 
 A complete search typeahead assignment demonstrating low-latency prefix lookup, distributed Redis caching with client-side consistent hashing, recency-aware trending, asynchronous batch writes, and a clean responsive interface.
 
